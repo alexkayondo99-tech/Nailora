@@ -325,6 +325,43 @@ localStorage.setItem('nailora_access_token', data.access_token);
   }
 }
 
+async function signUp() {
+  const email = document.getElementById('authEmail').value.trim();
+  const password = document.getElementById('authPassword').value;
+  const message = document.getElementById('authMessage');
+
+  if (!email || password.length < 6) {
+    message.textContent = 'Enter a valid email and a password of at least 6 characters.';
+    return;
+  }
+
+  try {
+    const response = await fetch(SUPABASE_URL + '/auth/v1/signup', {
+      method: 'POST',
+      headers: {
+        'apikey': SUPABASE_KEY,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ email, password })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.msg || data.message || data.error_description || 'Account creation failed.');
+    }
+
+    if (data.session) {
+      localStorage.setItem('nailora_access_token', data.session.access_token);
+      message.textContent = 'Account created successfully!';
+    } else {
+      message.textContent = 'Account created. Check your email to confirm your account.';
+    }
+  } catch (error) {
+    message.textContent = error.message;
+  }
+}
+
 </script>
 </body>
 </html>
