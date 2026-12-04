@@ -317,7 +317,7 @@ document.getElementById('technicianForm').addEventListener('submit', async funct
 
     const data = await response.json();
 
-    if (!response.ok) throw new Error(data.msg || data.message || 'Login failed.');
+    if (!response.ok) throw new Error(data.msg || data.message || data.error_description || 'Login failed');
 localStorage.setItem('nailora_access_token', data.access_token);
     message.textContent = 'Login successful!';
   } catch (error) {
