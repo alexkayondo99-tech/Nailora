@@ -307,21 +307,35 @@ document.getElementById('technicianForm').addEventListener('submit', async funct
   }
 
   try {
-    const response = await fetch(SUPABASE_URL + '/auth/v1/token?grant_type=password', {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-'Authorization': 'Bearer ' + SUPABASE_KEY,
-                 'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ email, password })
-    });
+    const response = await fetch(
+      SUPABASE_URL + '/auth/v1/token?grant_type=password',
+      {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      }
+    );
 
     const data = await response.json();
 
-    if (!response.ok) throw new Error(data.msg || data.message || data.error_description || 'Login failed');
-localStorage.setItem('nailora_access_token', data.access_token);
-    message.textContent = 'Login successful!';
+    if (!response.ok) {
+      throw new Error(data.msg || data.message || 'Login failed.');
+    }
+
+    localStorage.setItem(
+      'nailora_access_token',
+      data.access_token
+    );
+
+    localStorage.setItem(
+      'nailora_user',
+      JSON.stringify(data.user)
+    );
+
+    message.textContent = 'Login successful! Welcome to Nailora.';
   } catch (error) {
     message.textContent = error.message;
   }
@@ -333,36 +347,48 @@ async function signUp() {
   const message = document.getElementById('authMessage');
 
   if (!email || password.length < 6) {
-    message.textContent = 'Enter a valid email and a password of at least 6 characters.';
+    message.textContent =
+      'Enter a valid email and password with at least 6 characters.';
     return;
   }
 
   try {
-    const response = await fetch(SUPABASE_URL + '/auth/v1/signup', {
-      method: 'POST',
-      headers: {
-        'apikey': SUPABASE_KEY,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ email, password })
-    });
+    const response = await fetch(
+      SUPABASE_URL + '/auth/v1/signup',
+      {
+        method: 'POST',
+        headers: {
+          'apikey': SUPABASE_KEY,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ email, password })
+      }
+    );
 
     const data = await response.json();
 
     if (!response.ok) {
-      throw new Error(data.msg || data.message || data.error_description || 'Account creation failed.');
+      throw new Error(data.msg || data.message || 'Account creation failed.');
     }
 
     if (data.session) {
-      localStorage.setItem('nailora_access_token', data.session.access_token);
-      message.textContent = 'Account created successfully!';
+      localStorage.setItem(
+        'nailora_access_token',
+        data.session.access_token
+      );
+
+      message.textContent = 'Account created successfully! Welcome to Nailora.';
     } else {
-      message.textContent = 'Account created. Check your email to confirm your account.';
+      message.textContent =
+        'Account created! Check your email to confirm your account before logging in.';
     }
   } catch (error) {
     message.textContent = error.message;
   }
 }
+
+
+
 <script>
 async function signInWithGoogle() {
   const redirectTo = window.location.origin;
