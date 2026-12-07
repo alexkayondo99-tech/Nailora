@@ -361,7 +361,17 @@ async function signUp() {
     message.textContent = error.message;
   }
 }
+<script>
+async function signInWithGoogle() {
+  const redirectTo = window.location.origin;
 
+  const url = SUPABASE_URL +
+    '/auth/v1/authorize?provider=google&redirect_to=' +
+    encodeURIComponent(redirectTo);
+
+  window.location.href = url;
+}
 </script>
+
 </body>
 </html>
