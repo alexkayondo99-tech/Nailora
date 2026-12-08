@@ -206,7 +206,25 @@ footer{background:#241d1a;color:white;text-align:center;padding:35px 20px}
 </button>
   
   
+<section id="profile">
+  <h2>My Profile</h2>
 
+  <div class="formbox">
+    <p><strong>Name:</strong> Nailora User</p>
+
+    <p>
+      <strong>Email:</strong>
+      <span id="profileEmail">Not logged in</span>
+    </p>
+
+    <p>
+      <strong>Account:</strong>
+      <span id="profileStatus">Guest</span>
+    </p>
+
+    <button onclick="logout()">Logout</button>
+  </div>
+</section>
   <p id="authMessage"></p>
 </section>
 <footer>
@@ -397,6 +415,24 @@ async function signInWithGoogle() {
     encodeURIComponent(redirectTo);
 
   window.location.href = url;
+}
+function updateProfile() {
+  const user = JSON.parse(
+    localStorage.getItem('nailora_user') || 'null'
+  );
+
+  document.getElementById('profileEmail').textContent =
+    user ? user.email : 'Not logged in';
+
+  document.getElementById('profileStatus').textContent =
+    user ? 'Logged in' : 'Guest';
+}
+
+function logout() {
+  localStorage.removeItem('nailora_user');
+  localStorage.removeItem('nailora_access_token');
+  updateProfile();
+  alert('Logged out successfully');
 }
 </script>
 
