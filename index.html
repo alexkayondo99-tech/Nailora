@@ -462,6 +462,7 @@ function updateProfile() {
 
   document.getElementById('profileStatus').textContent =
     user ? 'Logged in' : 'Guest';
+    document.getElementById('techDashboard').style.display = user ? 'block' : 'none';
 }
 
 function logout() {
