@@ -467,6 +467,7 @@ function updateProfile() {
 function logout() {
   localStorage.removeItem('nailora_user');
   localStorage.removeItem('nailora_access_token');
+  document.getElementById('techDashboard').style.display = 'none';
   updateProfile();
   alert('Logged out successfully');
 }
