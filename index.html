@@ -274,7 +274,6 @@ document.getElementById('technicianForm').addEventListener('submit', async funct
           'apikey': SUPABASE_KEY,
         'Authorization': 'Bearer ' + SUPABASE_KEY,
           'Content-Type': 'application/json',
-          'Prefer': 'return=representation'
         },
         body: JSON.stringify(technician)
       }
