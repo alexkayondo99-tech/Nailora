@@ -353,6 +353,8 @@ document.getElementById('technicianForm').addEventListener('submit', async funct
     );
 
     message.textContent = 'Login successful! Welcome to Nailora.';
+    updateProfile();
+document.getElementById('profile').scrollIntoView();
   } catch (error) {
     message.textContent = error.message;
   }
